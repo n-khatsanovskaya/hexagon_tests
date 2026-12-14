@@ -72,7 +72,7 @@ public final class Config {
         Properties props = new Properties();
         try (InputStream in = Config.class.getClassLoader().getResourceAsStream(FILE)) {
             if (in == null) {
-                throw new IllegalStateException(FILE + " not found on the test classpath");
+                throw new IllegalStateException(FILE + " not found on the classpath");
             }
             props.load(in);
         } catch (IOException e) {

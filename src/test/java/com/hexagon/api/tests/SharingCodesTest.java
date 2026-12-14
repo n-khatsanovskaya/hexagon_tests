@@ -2,7 +2,6 @@ package com.hexagon.api.tests;
 
 import com.hexagon.api.model.GroupedAsset;
 import com.hexagon.api.model.GroupedAsset.SharingCode;
-import com.hexagon.common.Groups;
 import com.hexagon.common.JsonResources;
 import com.hexagon.data.SharedAssetData;
 import io.qameta.allure.Feature;
@@ -28,7 +27,7 @@ public class SharingCodesTest extends ApiTestBase {
             JsonResources.read("expected/sharing-codes.json", new TypeReference<>() {
             });
 
-    @Test(groups = Groups.API, dataProvider = SHARED_ASSET, dataProviderClass = SharedAssetData.class,
+    @Test(dataProvider = SHARED_ASSET, dataProviderClass = SharedAssetData.class,
             description = "The asset has the expected sharing code and expireAt")
     public void sharingCodeHasExpectedIdAndExpiry(Map<String, String> sharedAsset) {
         GroupedAsset asset = requireSuccess(

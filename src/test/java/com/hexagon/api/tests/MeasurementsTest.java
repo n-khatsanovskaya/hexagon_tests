@@ -2,7 +2,6 @@ package com.hexagon.api.tests;
 
 import com.hexagon.api.model.ApiError;
 import com.hexagon.api.model.GroupedAsset;
-import com.hexagon.common.Groups;
 import com.hexagon.common.JsonResources;
 import com.hexagon.data.SharedAssetData;
 import io.qameta.allure.Feature;
@@ -32,7 +31,7 @@ public class MeasurementsTest extends ApiTestBase {
     record ExpectedMeasurement(String title, List<Map<String, Double>> points) {
     }
 
-    @Test(groups = Groups.API, dataProvider = SHARED_ASSET, dataProviderClass = SharedAssetData.class,
+    @Test(dataProvider = SHARED_ASSET, dataProviderClass = SharedAssetData.class,
             description = "Measurements have the expected names and point coordinates")
     public void measurementsHaveExpectedNamesAndPoints(Map<String, String> sharedAsset) {
         GroupedAsset asset = requireSuccess(
@@ -58,7 +57,7 @@ public class MeasurementsTest extends ApiTestBase {
                 .isEqualTo(EXPECTED);
     }
 
-    @Test(groups = Groups.API, dataProvider = SHARED_ASSET, dataProviderClass = SharedAssetData.class,
+    @Test(dataProvider = SHARED_ASSET, dataProviderClass = SharedAssetData.class,
             description = "Measurements request without a signature is rejected")
     public void measurementsWithoutSignatureAreRejected(Map<String, String> sharedAsset) {
         ApiError error = requireFailure(api.getAnnotationMeasurements(sharedAsset.get(ID)));

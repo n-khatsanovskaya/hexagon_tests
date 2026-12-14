@@ -160,7 +160,7 @@
                       ./mvnw test                                       UI suite (defaults)
                       ./mvnw test -Denv=api -Dsuite=api                 API suite
                       ./mvnw test -Dbrowser=firefox                     UI suite in Firefox
-                      ./mvnw test -Denv=api -Dtest=SharingCodesApiTest  one class (overrides the suite)
+                      ./mvnw test -Denv=api -Dtest=SharingCodesTest     one class (overrides the suite)
                     Other -D properties (e.g. -Dheadless=false) are also passed to the test JVM by Surefire.
                 -->
                 <configuration>

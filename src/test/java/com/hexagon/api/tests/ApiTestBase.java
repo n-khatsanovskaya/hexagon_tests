@@ -1,8 +1,8 @@
 package com.hexagon.api.tests;
 
 import com.hexagon.api.client.ApiClient;
-import com.hexagon.api.model.SharedGroupedAsset;
 import com.hexagon.api.client.ApiSteps;
+import com.hexagon.api.model.SharedGroupedAsset;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Step;
 import org.springframework.graphql.client.HttpSyncGraphQlClient;
@@ -21,7 +21,7 @@ public abstract class ApiTestBase {
     /** API steps without authorization; use {@link #signedApi(String)} for requests that need a signature. */
     protected ApiSteps api;
 
-    @BeforeClass(alwaysRun = true)
+    @BeforeClass
     public void createClient() {
         client = ApiClient.create();
         api = new ApiSteps(client);

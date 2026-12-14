@@ -9,8 +9,8 @@ import org.springframework.graphql.client.HttpSyncGraphQlClient;
  * The GraphQL endpoints of the HxDR API, one method per query, each shown as a step in the Allure report.
  * <p>
  * Queries are loaded by name from {@code src/main/resources/graphql-documents/<name>.graphql}.
- * Results are returned as typed records; check them with {@link ApiResults#requireSuccess}, because
- * the API returns errors with HTTP 200 and an error {@code __typename}.
+ * Results are returned as typed records. The API returns errors with HTTP 200 and an error {@code __typename},
+ * so check them with {@link ApiResults#requireSuccess}, or with {@link ApiResults#requireFailure} in negative tests.
  * <p>
  * Create the client with {@link ApiClient}; the steps send whatever headers that client has (e.g. the signature).
  */

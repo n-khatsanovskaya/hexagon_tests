@@ -34,11 +34,4 @@ public class Sidebar {
         }
         return block;
     }
-
-    /** Closes the drawer, whichever block it shows. */
-    @Step("Close the sidebar panel")
-    public void closePanel() {
-        drawer.getByLabel("Close panel").click();
-        drawer.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
-    }
 }

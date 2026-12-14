@@ -1,12 +1,7 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<!-- UI tests (Playwright): tests in group "ui" from the UI test package. -->
+<!-- UI tests (Playwright): all tests in the UI test package. -->
 <suite name="UI tests" verbose="1">
     <test name="UI">
-        <groups>
-            <run>
-                <include name="ui"/>
-            </run>
-        </groups>
         <packages>
             <package name="com.hexagon.ui.tests"/>
         </packages>

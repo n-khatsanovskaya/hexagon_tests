@@ -38,7 +38,7 @@ import java.nio.file.Paths;
  * to the test in the Allure report. Open a trace by dropping the zip file on https://trace.playwright.dev.
  * They are taken in {@link #run} (still inside the test), so Allure shows them on the test, not in its tear-down.
  * <p>
- * Configuration methods use {@code alwaysRun = true} so they also run when tests are filtered by group.
+ * The clean-up methods use {@code alwaysRun = true}, so the context and browser are closed even after a failure.
  */
 @Epic("UI")
 public abstract class UiTestBase implements IHookable {
@@ -56,14 +56,14 @@ public abstract class UiTestBase implements IHookable {
     /** A page in a fresh, isolated browser context; new for every test method. */
     protected Page page;
 
-    @BeforeClass(alwaysRun = true)
+    @BeforeClass
     public void startBrowser() {
         playwright = Playwright.create();
         browser = BrowserFactory.launch(playwright);
         LOG.info("Started {} {} (headless={})", Config.browser(), browser.version(), Config.headless());
     }
 
-    @BeforeMethod(alwaysRun = true)
+    @BeforeMethod
     public void openCleanContext() {
         context = browser.newContext(new Browser.NewContextOptions()
                 .setViewportSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT));
