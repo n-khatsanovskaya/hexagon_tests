@@ -31,10 +31,17 @@ env:
   TEST_ENV: ${{ inputs.env }}
   TEST_SUITE: ${{ inputs.suite }}
   TEST_BROWSER: ${{ inputs.browser }}
+  # Maven Wrapper prints what it does, so a failed Maven download shows its real error
+  MVNW_VERBOSE: "true"
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Pinned: on ubuntu-26.04 (ubuntu-latest from late 2026) the Maven Wrapper's wget download fails,
+    # and Playwright's --with-deps supports only the Ubuntu releases it knows.
+    runs-on: ubuntu-24.04
+    outputs:
+      # success | failure, shown next to the report link
+      tests: ${{ steps.tests.outcome }}
     steps:
       - uses: actions/checkout@v5
 
@@ -98,7 +105,7 @@ jobs:
     needs: test
     # Publish also when tests failed, but not when the run was cancelled
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
@@ -111,3 +118,20 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
+      # The report link on the run page: in the summary below the job graph, and as a notice
+      - name: Show report link
+        env:
+          REPORT_URL: ${{ steps.deploy.outputs.page_url }}
+          TESTS: ${{ needs.test.outputs.tests }}
+        run: |
+          echo "::notice title=Allure report::$REPORT_URL"
+          {
+            echo "## Allure report"
+            echo ""
+            echo "**[Open the report]($REPORT_URL)**"
+            echo ""
+            echo "| env | suite | browser | tests |"
+            echo "|---|---|---|---|"
+            echo "| $TEST_ENV | $TEST_SUITE | $TEST_BROWSER | ${TESTS:-not run} |"
+          } >> "$GITHUB_STEP_SUMMARY"
