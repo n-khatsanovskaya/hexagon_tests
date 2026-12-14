@@ -1,0 +1,6 @@
+# Line endings, the same for everyone regardless of their Git settings
+# Normalise text files to LF in the repository
+* text=auto eol=lf
+# Windows scripts (e.g. mvnw.cmd) need CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf

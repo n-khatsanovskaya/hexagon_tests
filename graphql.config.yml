@@ -1,0 +1,4 @@
+# IDE support for the .graphql query files (syntax checks and autocomplete in IntelliJ / VS Code GraphQL plugins).
+# The plugin loads the schema from the API by introspection; it is not used by Maven or the tests.
+schema: https://uat-hxdr.com/graphql
+documents: src/main/resources/graphql-documents/**/*.graphql

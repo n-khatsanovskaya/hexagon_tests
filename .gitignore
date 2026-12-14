@@ -1,0 +1,30 @@
+# --- Build output (compiled classes, Surefire reports, Allure results, Playwright failure files) ---
+target/
+
+# --- Allure ---
+# Node + Allure 3 downloaded by the allure-maven plugin, and the report history
+.allure/
+# Results written outside target/ when tests are started from an IDE without allure.properties
+allure-results/
+allure-report/
+
+# --- Maven Wrapper ---
+# The wrapper script downloads Maven itself; only the jar-based wrapper would create this file
+.mvn/wrapper/maven-wrapper.jar
+
+# --- IDEs ---
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# --- Claude Code local settings ---
+.claude/settings.local.json
+
+# --- Logs and OS files ---
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.hexagon</groupId>
+    <artifactId>hexagon-tests</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <name>HxDR shared asset tests</name>
+    <description>UI (Playwright) and API (GraphQL) tests for a shared asset</description>
+
+    <properties>
+        <maven.compiler.release>25</maven.compiler.release>
+        <!-- Keep parameter names, so Allure shows data provider parameters by name (not arg0) -->
+        <maven.compiler.parameters>true</maven.compiler.parameters>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Test run settings; override on the command line, e.g. -Denv=api -Dsuite=api -->
+        <!-- ui | api: selects <env>.base.url from config.properties -->
+        <env>ui</env>
+        <!-- TestNG suite to run: src/test/resources/suites/<suite>.xml -->
+        <suite>ui</suite>
+        <!-- Empty = use <env>.base.url from config.properties; set it to test against another host -->
+        <base.url></base.url>
+        <!-- UI tests: chromium | firefox | webkit -->
+        <browser>chromium</browser>
+
+        <playwright.version>1.65.2</playwright.version>
+        <testng.version>7.12.0</testng.version>
+        <spring-graphql.version>2.1.0</spring-graphql.version>
+        <spring.version>7.1.0</spring.version>
+        <assertj.version>3.27.7</assertj.version>
+        <jackson.version>3.3.0</jackson.version>
+        <slf4j.version>2.0.20</slf4j.version>
+        <allure.version>3.2.0</allure.version>
+        <aspectj.version>1.9.27</aspectj.version>
+
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <!--
+            Kept on 3.5.x on purpose: from 3.6.0 Surefire runs TestNG on the JUnit Platform, whose test
+            discovery does TestNG dry runs that allure-testng records as extra "passed" tests.
+        -->
+        <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
+        <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+        <allure-maven.version>3.2.0</allure-maven.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-bom</artifactId>
+                <version>${allure.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- Framework (src/main): page objects, GraphQL client, config -->
+        <dependency>
+            <groupId>com.microsoft.playwright</groupId>
+            <artifactId>playwright</artifactId>
+            <version>${playwright.version}</version>
+        </dependency>
+        <!-- GraphQL client (HttpSyncGraphQlClient) and the HTTP client it runs on -->
+        <dependency>
+            <groupId>org.springframework.graphql</groupId>
+            <artifactId>spring-graphql</artifactId>
+            <version>${spring-graphql.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-web</artifactId>
+            <version>${spring.version}</version>
+        </dependency>
+        <!-- JSON mapping of GraphQL responses to records (Jackson 3, used by Spring 7) -->
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${slf4j.version}</version>
+        </dependency>
+        <!-- Allure API (@Step, attachments) used by page objects and the client -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-java-commons</artifactId>
+        </dependency>
+
+        <!-- Tests only (src/test): runner, base test classes, assertions -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${assertj.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Writes Allure results for TestNG tests -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-testng</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Only here so Maven downloads it: loaded as a -javaagent by Surefire to make @Step work -->
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+            <version>${aspectj.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>${maven-enforcer-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>enforce-toolchain</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[25,)</version>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
+                                    <version>[3.9,)</version>
+                                </requireMavenVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven-compiler-plugin.version}</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven-surefire-plugin.version}</version>
+                <!--
+                    Runs the TestNG suite src/test/resources/suites/${suite}.xml with env, base.url and browser from above:
+                      ./mvnw test                                       UI suite (defaults)
+                      ./mvnw test -Denv=api -Dsuite=api                 API suite
+                      ./mvnw test -Dbrowser=firefox                     UI suite in Firefox
+                      ./mvnw test -Denv=api -Dtest=SharingCodesApiTest  one class (overrides the suite)
+                    Other -D properties (e.g. -Dheadless=false) are also passed to the test JVM by Surefire.
+                -->
+                <configuration>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>src/test/resources/suites/${suite}.xml</suiteXmlFile>
+                    </suiteXmlFiles>
+                    <systemPropertyVariables>
+                        <env>${env}</env>
+                        <base.url>${base.url}</base.url>
+                        <browser>${browser}</browser>
+                    </systemPropertyVariables>
+                    <argLine>-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
+                </configuration>
+            </plugin>
+            <!--
+                Allure report from target/allure-results:
+                  ./mvnw allure:serve    build the report and open it in the browser
+                  ./mvnw allure:report   build a static report in target/site/allure-maven-plugin
+            -->
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>${allure-maven.version}</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
